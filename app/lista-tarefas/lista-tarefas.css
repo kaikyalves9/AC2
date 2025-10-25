@@ -1,0 +1,38 @@
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.nova {
+  background-color: blue; /* Tarefa cadastrada em azul */
+  color: white;
+}
+
+.concluida {
+  text-decoration: line-through; /* Riscada quando concluída */
+  background-color: lightgray;
+}
+
+.remover {
+  background-color: orange; /* Laranja */
+  color: white;
+  border: none;
+  padding: 5px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.concluir {
+  background-color: green; /* Verde */
+  color: white;
+  border: none;
+  padding: 5px;
+  margin-left: 10px;
+  cursor: pointer;
+}

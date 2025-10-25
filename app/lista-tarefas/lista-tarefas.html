@@ -1,0 +1,72 @@
+<div class="lista-container">
+    <h2>Lista de Tarefas</h2>
+  
+    <!-- Contadores -->
+    <div class="contadores">
+      <div class="contador-item total">
+        <span class="contador-numero">{{ getTotalTarefas() }}</span>
+        <span class="contador-label">Total</span>
+      </div>
+      <div class="contador-item concluidas">
+        <span class="contador-numero">{{ getTarefasConcluidas() }}</span>
+        <span class="contador-label">Concluídas</span>
+      </div>
+      <div class="contador-item pendentes">
+        <span class="contador-numero">{{ getTarefasPendentes() }}</span>
+        <span class="contador-label">Pendentes</span>
+      </div>
+    </div>
+  
+    <!-- Mensagem quando não há tarefas -->
+    <div *ngIf="tarefas.length === 0" class="mensagem-vazia">
+       Nenhuma tarefa cadastrada
+    </div>
+  
+    <!-- Lista de Tarefas -->
+    <div *ngFor="let tarefa of tarefas" 
+         class="tarefa-item" 
+         [class.concluida]="tarefa.concluida"
+         [class.pendente]="!tarefa.concluida">
+      
+      <div class="tarefa-conteudo">
+        <h3 [class.tarefa-titulo-concluida]="tarefa.concluida">{{ tarefa.titulo }}</h3>
+        
+        <p *ngIf="tarefa.descricao" class="tarefa-descricao">{{ tarefa.descricao }}</p>
+        
+        <div class="tarefa-metadados">
+          <!-- <span class="data-criacao">
+            📅 Criada em: {{ formatarData(tarefa.dataCriacao) }}
+          </span> -->
+          
+          <span *ngIf="tarefa.prazo" class="prazo">
+             Prazo: {{ formatarData(tarefa.prazo) }}
+          </span>
+          
+          <span class="status" [class.concluida]="tarefa.concluida">
+            {{ tarefa.concluida ? ' Concluída' : ' Pendente' }}
+          </span>
+        </div>
+      </div>
+  
+      <div class="tarefa-acoes">
+        <button 
+          *ngIf="!tarefa.concluida"
+          (click)="concluirTarefa(tarefa.id)" 
+          class="btn-concluir">
+           Concluir
+        </button>
+        
+        <button 
+          (click)="removerTarefa(tarefa.id)" 
+          class="btn-remover">
+           Remover
+        </button>
+      </div>
+    </div>
+  
+    <nav class="navigation">
+      <a routerLink="/cadastro" class="nav-link">
+         Cadastrar Nova Tarefa
+      </a>
+    </nav>
+  </div>
